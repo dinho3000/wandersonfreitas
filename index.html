@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17191d">
+  <meta name="description" content="Portfólio profissional de Wanderson Freitas — soluções tecnológicas e inteligência.">
+  <title>Wanderson Freitas | Soluções Tecnológicas e Inteligência</title>
+  <style>
+    :root {
+      --bg: #17191d;
+      --panel: #202329;
+      --panel2: #272b32;
+      --text: #f4f1e9;
+      --muted: #b9b7b0;
+      --gold: #c6a15b;
+      --gold-light: #e0c58d;
+      --line: rgba(224,197,141,.2);
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold-light); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px);
+      background: rgba(23,25,29,.9); border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { font-weight: 800; letter-spacing: .08em; color: var(--text); }
+    .brand span { color: var(--gold); }
+    .navlinks { display: flex; gap: 22px; flex-wrap: wrap; font-size: .92rem; }
+    .navlinks a { color: var(--muted); }
+    .hero { padding: 94px 0 76px; }
+    .eyebrow { color: var(--gold-light); text-transform: uppercase; letter-spacing: .18em; font-size: .76rem; font-weight: 700; }
+    h1 { font-size: clamp(2.5rem, 7vw, 5rem); line-height: 1.04; letter-spacing: -.045em; margin: 18px 0; max-width: 850px; }
+    h1 span { color: var(--gold); }
+    .lead { max-width: 690px; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.2rem); }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 18px; border-radius: 8px; border: 1px solid var(--gold); font-weight: 700; }
+    .btn.primary { background: var(--gold); color: #17191d; }
+    .btn.secondary { color: var(--gold-light); }
+    section { padding: 58px 0; border-top: 1px solid var(--line); }
+    .section-kicker { color: var(--gold); font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 800; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15; margin: 8px 0 22px; }
+    .intro { color: var(--muted); max-width: 760px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin-top: 28px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+    .card h3 { margin: 0 0 8px; color: var(--gold-light); font-size: 1.1rem; }
+    .card p { margin: 0; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+    .tag { background: var(--panel2); color: var(--gold-light); border: 1px solid var(--line); padding: 6px 11px; border-radius: 999px; font-size: .88rem; }
+    .project-status { display: inline-block; color: var(--gold-light); font-size: .78rem; margin: 12px 0; border: 1px solid var(--line); padding: 4px 9px; border-radius: 999px; }
+    .timeline { display: grid; gap: 14px; margin-top: 24px; }
+    .timeline-item { padding: 17px 20px; border-left: 3px solid var(--gold); background: var(--panel); border-radius: 0 10px 10px 0; }
+    .timeline-item strong { display: block; }
+    .timeline-item span { color: var(--muted); font-size: .94rem; }
+    footer { padding: 30px 0 44px; color: var(--muted); font-size: .9rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 22px; }
+    @media (max-width: 650px) {
+      .wrap { width: min(100% - 28px, var(--max)); }
+      nav { align-items: flex-start; flex-direction: column; padding: 13px 0; }
+      .navlinks { gap: 13px; font-size: .84rem; }
+      .hero { padding: 70px 0 58px; }
+      .grid { grid-template-columns: 1fr; }
+      section { padding: 45px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Navegação principal">
+      <a class="brand" href="#inicio">WANDERSON<span>.</span></a>
+      <div class="navlinks">
+        <a href="#sobre">Sobre</a>
+        <a href="#competencias">Competências</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#formacao">Formação</a>
+        <a href="#contato">Contato</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio" style="border-top:0">
+      <div class="wrap">
+        <div class="eyebrow">Portfólio profissional</div>
+        <h1>Wanderson Freitas<br><span>Soluções Tecnológicas e Inteligência</span></h1>
+        <p class="lead">Tecnologia, dados, desenvolvimento de sistemas e segurança privada: conhecimentos que se conectam para criar soluções e melhorar processos.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projetos">Conheça meus projetos</a>
+          <a class="btn secondary" href="https://github.com/dinho3000" target="_blank" rel="noopener noreferrer">Meu GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="wrap">
+        <div class="section-kicker">01 / Sobre</div>
+        <h2>Conhecimento aplicado a problemas reais.</h2>
+        <p class="intro">Sou um profissional com interesse na integração entre tecnologia da informação, análise de dados, desenvolvimento de sistemas e segurança privada. Busco ampliar continuamente meus conhecimentos e desenvolver soluções tecnológicas úteis, com atenção à organização, à eficiência e à inovação.</p>
+      </div>
+    </section>
+
+    <section id="competencias">
+      <div class="wrap">
+        <div class="section-kicker">02 / Competências</div>
+        <h2>Áreas de conhecimento</h2>
+        <div class="grid">
+          <article class="card"><h3>Dados e Business Intelligence</h3><p>Excel avançado, Power BI, dashboards, indicadores e relatórios para apoiar a análise de informações.</p></article>
+          <article class="card"><h3>Banco de dados</h3><p>Conhecimentos em SQL, consultas e organização de dados.</p></article>
+          <article class="card"><h3>Tecnologia da Informação</h3><p>Informática, suporte técnico, manutenção e sistemas operacionais.</p></article>
+          <article class="card"><h3>Segurança privada</h3><p>Gestão de segurança privada, prevenção de perdas e controle operacional.</p></article>
+          <article class="card"><h3>Desenvolvimento</h3><p>Estudos em Análise e Desenvolvimento de Sistemas e criação de projetos digitais.</p></article>
+          <article class="card"><h3>Automação e inovação</h3><p>Interesse em aplicar tecnologia para simplificar tarefas e otimizar processos.</p></article>
+        </div>
+        <div class="tags" aria-label="Ferramentas e áreas">
+          <span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">Excel</span><span class="tag">Informática</span><span class="tag">Segurança</span><span class="tag">Desenvolvimento</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projetos">
+      <div class="wrap">
+        <div class="section-kicker">03 / Projetos</div>
+        <h2>Projetos em destaque</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>VIG.LAB Sentinel</h3>
+            <span class="project-status">Em desenvolvimento</span>
+            <p>Protótipo de sistema de gestão operacional voltado à segurança privada, com proposta de recursos para controle de jornada, rondas, registros e acompanhamento operacional.</p>
+          </article>
+          <article class="card">
+            <h3>Análise de dados</h3>
+            <span class="project-status">Estudos e projetos</span>
+            <p>Projetos e exercícios com SQL, Excel e Power BI, com foco em organização, análise e visualização de informações.</p>
+          </article>
+          <article class="card">
+            <h3>Tecnologia e desenvolvimento</h3>
+            <span class="project-status">Em evolução</span>
+            <p>Estudos e experiências práticas em desenvolvimento de sistemas, programação e criação de soluções digitais.</p>
+          </article>
+        </div>
+        <p class="intro" style="margin-top:20px">Os projetos serão ampliados nesta página conforme forem documentados e preparados para apresentação pública.</p>
+      </div>
+    </section>
+
+    <section id="formacao">
+      <div class="wrap">
+        <div class="section-kicker">04 / Formação</div>
+        <h2>Formação e certificações</h2>
+        <div class="timeline">
+          <div class="timeline-item"><strong>Gestão de Segurança Privada</strong><span>Tecnólogo — em andamento</span></div>
+          <div class="timeline-item"><strong>Análise e Desenvolvimento de Sistemas</strong><span>Estudos — em andamento</span></div>
+          <div class="timeline-item"><strong>Técnico em Informática</strong><span>Formação técnica</span></div>
+          <div class="timeline-item"><strong>Power BI</strong><span>Certificação</span></div>
+          <div class="timeline-item"><strong>Excel e Tecnologia da Informação</strong><span>Formação complementar</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="wrap">
+        <div class="section-kicker">05 / Contato</div>
+        <h2>Vamos nos conectar?</h2>
+        <p class="intro">Para conhecer meus projetos e acompanhar minha evolução profissional, acesse meu GitHub.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/dinho3000" target="_blank" rel="noopener noreferrer">Acessar GitHub ↗</a>
+          <a class="btn secondary" href="https://github.com/dinho3000/wandersonfreitas" target="_blank" rel="noopener noreferrer">Ver repositório do portfólio ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Wanderson Freitas</span>
+      <span>Tecnologia • Dados • Inteligência • Segurança</span>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
