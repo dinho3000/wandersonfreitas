@@ -37,11 +37,38 @@
     .brand span { color: var(--gold); }
     .navlinks { display: flex; gap: 22px; flex-wrap: wrap; font-size: .92rem; }
     .navlinks a { color: var(--muted); }
-    .hero { padding: 94px 0 76px; }
+
+    .hero { padding: 76px 0 72px; }
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(250px, .75fr);
+      align-items: center;
+      gap: clamp(30px, 6vw, 76px);
+    }
+    .hero-copy { min-width: 0; }
     .eyebrow { color: var(--gold-light); text-transform: uppercase; letter-spacing: .18em; font-size: .76rem; font-weight: 700; }
-    h1 { font-size: clamp(2.5rem, 7vw, 5rem); line-height: 1.04; letter-spacing: -.045em; margin: 18px 0; max-width: 850px; }
+    h1 { font-size: clamp(2.5rem, 6vw, 4.6rem); line-height: 1.04; letter-spacing: -.045em; margin: 18px 0; max-width: 850px; }
     h1 span { color: var(--gold); }
     .lead { max-width: 690px; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.2rem); }
+    .hero-photo-wrap {
+      width: min(100%, 340px);
+      justify-self: end;
+      position: relative;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(198,161,91,.16), rgba(32,35,41,.35));
+      box-shadow: 0 22px 60px rgba(0,0,0,.28);
+    }
+    .hero-photo {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center 28%;
+      border-radius: 15px;
+      background: var(--panel);
+    }
     .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 18px; border-radius: 8px; border: 1px solid var(--gold); font-weight: 700; }
     .btn.primary { background: var(--gold); color: #17191d; }
@@ -63,11 +90,15 @@
     .timeline-item span { color: var(--muted); font-size: .94rem; }
     footer { padding: 30px 0 44px; color: var(--muted); font-size: .9rem; }
     .footer-inner { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 22px; }
-    @media (max-width: 650px) {
+    @media (max-width: 720px) {
       .wrap { width: min(100% - 28px, var(--max)); }
       nav { align-items: flex-start; flex-direction: column; padding: 13px 0; }
       .navlinks { gap: 13px; font-size: .84rem; }
-      .hero { padding: 70px 0 58px; }
+      .hero { padding: 54px 0 58px; }
+      .hero-layout { grid-template-columns: 1fr; gap: 30px; }
+      .hero-photo-wrap { width: min(78%, 290px); justify-self: center; grid-row: 1; }
+      .hero-copy { grid-row: 2; }
+      h1 { font-size: clamp(2.35rem, 10vw, 3.5rem); }
       .grid { grid-template-columns: 1fr; }
       section { padding: 45px 0; }
     }
@@ -89,13 +120,18 @@
 
   <main>
     <section class="hero" id="inicio" style="border-top:0">
-      <div class="wrap">
-        <div class="eyebrow">Portfólio profissional</div>
-        <h1>Wanderson Freitas<br><span>Soluções Tecnológicas e Inteligência</span></h1>
-        <p class="lead">Tecnologia, dados, desenvolvimento de sistemas e segurança privada: conhecimentos que se conectam para criar soluções e melhorar processos.</p>
-        <div class="actions">
-          <a class="btn primary" href="#projetos">Conheça meus projetos</a>
-          <a class="btn secondary" href="https://github.com/dinho3000" target="_blank" rel="noopener noreferrer">Meu GitHub ↗</a>
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <div class="eyebrow">Portfólio profissional</div>
+          <h1>Wanderson Freitas<br><span>Soluções Tecnológicas e Inteligência</span></h1>
+          <p class="lead">Tecnologia, dados, desenvolvimento de sistemas e segurança privada: conhecimentos que se conectam para criar soluções e melhorar processos.</p>
+          <div class="actions">
+            <a class="btn primary" href="#projetos">Conheça meus projetos</a>
+            <a class="btn secondary" href="https://github.com/dinho3000" target="_blank" rel="noopener noreferrer">Meu GitHub ↗</a>
+          </div>
+        </div>
+        <div class="hero-photo-wrap">
+          <img class="hero-photo" src="assets/foto-wanderson.png" alt="Retrato profissional de Wanderson Freitas" width="680" height="850">
         </div>
       </div>
     </section>
