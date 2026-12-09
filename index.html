@@ -1,12 +1,12 @@
-
 <!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17191d">
-  <meta name="description" content="Portfólio profissional de Wanderson Freitas — soluções tecnológicas e inteligência.">
+  <meta name="description" content="Portfólio profissional de Wanderson Freitas — soluções tecnológicas, análise de dados, desenvolvimento e projetos digitais como CV.AI.">
   <title>Wanderson Freitas | Soluções Tecnológicas e Inteligência</title>
+
   <style>
     :root {
       --bg: #17191d;
@@ -72,6 +72,11 @@
     }
 
     .navlinks a { color: var(--muted); }
+
+    .navlinks .nav-highlight {
+      color: var(--gold-light);
+      font-weight: 800;
+    }
 
     /* Apresentação */
     .hero { padding: 76px 0 72px; }
@@ -209,6 +214,21 @@
       color: var(--muted);
     }
 
+    /* Destaque do CV.AI */
+    .cvai-card {
+      border: 1px solid var(--gold);
+      background: linear-gradient(145deg, #29251e, var(--panel) 65%);
+      box-shadow: 0 8px 30px rgba(0,0,0,.18);
+    }
+
+    .cvai-card h3 {
+      font-size: 1.35rem;
+    }
+
+    .cvai-card .project-status {
+      background: rgba(198,161,91,.12);
+    }
+
     .tags {
       display: flex;
       flex-wrap: wrap;
@@ -307,6 +327,7 @@
         <a href="#competencias">Competências</a>
         <a href="#projetos">Projetos</a>
         <a href="#formacao">Formação</a>
+        <a href="https://cv-ai-hzog.onrender.com" class="nav-highlight" target="_blank" rel="noopener noreferrer">CV.AI ↗</a>
         <a href="#contato">Contato</a>
       </div>
     </nav>
@@ -331,6 +352,7 @@
           <div class="actions">
             <a class="btn primary" href="#projetos">Conheça meus projetos</a>
             <a class="btn secondary" href="https://github.com/dinho3000" target="_blank" rel="noopener noreferrer">Meu GitHub ↗</a>
+            <a class="btn primary" href="https://cv-ai-hzog.onrender.com" target="_blank" rel="noopener noreferrer">Criar currículo gratuitamente ↗</a>
           </div>
         </div>
 
@@ -408,6 +430,32 @@
         <h2>Projetos em destaque</h2>
 
         <div class="grid">
+
+          <!-- CV.AI -->
+          <article class="card cvai-card">
+            <h3>CV.AI — Criador de Currículos com IA</h3>
+            <span class="project-status">Publicado • Gratuito</span>
+            <p>
+              Plataforma gratuita de criação de currículos profissionais com
+              inteligência artificial, modelos personalizáveis, assistência
+              inteligente e exportação em PDF. Desenvolvida para ajudar pessoas
+              a apresentarem suas experiências e competências de forma profissional.
+            </p>
+
+            <div class="tags">
+              <span class="tag">Inteligência Artificial</span>
+              <span class="tag">Gemini</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">Desenvolvimento Web</span>
+            </div>
+
+            <div class="actions">
+              <a class="btn primary" href="https://cv-ai-hzog.onrender.com" target="_blank" rel="noopener noreferrer">
+                Acessar CV.AI ↗
+              </a>
+            </div>
+          </article>
+
           <article class="card">
             <h3>VIG.LAB Sentinel</h3>
             <span class="project-status">Em desenvolvimento</span>
@@ -426,7 +474,6 @@
             <p>Estudos e experiências práticas em desenvolvimento de sistemas, programação e criação de soluções digitais.</p>
           </article>
 
-          <!-- Novo projeto: SalesPulse -->
           <article class="card">
             <h3>SalesPulse — Dashboard de Vendas</h3>
             <span class="project-status">Publicado</span>
