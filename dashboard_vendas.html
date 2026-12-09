@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111827">
+<title>SalesPulse | Dashboard de Vendas</title>
+<style>
+:root{--bg:#0b1020;--panel:#141c2f;--panel2:#19243a;--line:#26334d;--text:#edf2fb;--muted:#91a0b8;--gold:#d5ad65;--green:#39c98a;--red:#f07474;--blue:#6ca8ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.5}
+.wrap{width:min(1250px,calc(100% - 36px));margin:auto}.topbar{border-bottom:1px solid var(--line);background:#0e1526}.top-inner{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:800;letter-spacing:.08em;font-size:1.05rem}.brand span{color:var(--gold)}.demo{font-size:.75rem;color:var(--gold);border:1px solid #665333;border-radius:30px;padding:5px 10px}
+main{padding:32px 0 55px}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:24px}.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;font-weight:800}.heading h1{font-size:clamp(1.8rem,4vw,2.5rem);margin:5px 0}.sub{color:var(--muted);margin:0}.filters{display:flex;gap:10px;flex-wrap:wrap}.filters label{font-size:.75rem;color:var(--muted);display:grid;gap:5px}.filters select{background:var(--panel);color:var(--text);border:1px solid var(--line);padding:10px 12px;border-radius:9px;min-width:145px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;min-width:0}.kpi-label{color:var(--muted);font-size:.83rem}.kpi-value{font-size:clamp(1.35rem,2.8vw,1.9rem);font-weight:800;margin:8px 0 4px;letter-spacing:-.03em}.kpi-foot{font-size:.75rem;color:var(--green)}.kpi-icon{float:right;color:var(--gold);font-size:1.15rem}
+.layout{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-bottom:16px}.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.card h2{font-size:1rem;margin:0}.hint{font-size:.72rem;color:var(--muted)}
+.chart{height:245px;position:relative}.chart svg{width:100%;height:100%;overflow:visible}.gridline{stroke:#2a3852;stroke-width:1;stroke-dasharray:4 5}.axis{fill:#91a0b8;font-size:11px}.bar{fill:#6ca8ff;opacity:.88}.bar:hover{fill:#d5ad65}.line-path{fill:none;stroke:#d5ad65;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.dot{fill:#d5ad65;stroke:#141c2f;stroke-width:3}
+.category-list{display:grid;gap:16px}.cat-row{display:grid;grid-template-columns:100px 1fr 75px;gap:10px;align-items:center;font-size:.82rem}.cat-name{color:#cbd5e1}.track{height:9px;border-radius:20px;background:#26334d;overflow:hidden}.fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#548fe8,#8bbaff)}.cat-value{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.bottom{display:grid;grid-template-columns:1fr 1.35fr;gap:16px}.product-list{display:grid;gap:13px}.product{display:flex;justify-content:space-between;gap:12px;align-items:center}.product strong{display:block;font-size:.86rem}.product small{color:var(--muted)}.product b{font-size:.85rem;color:var(--gold);white-space:nowrap}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:.8rem}th{text-align:left;color:var(--muted);font-weight:600;padding:10px;border-bottom:1px solid var(--line)}td{padding:12px 10px;border-bottom:1px solid #202c42}tbody tr:last-child td{border-bottom:0}.status{display:inline-block;border-radius:20px;padding:4px 8px;font-size:.7rem;background:#173b32;color:#70e0b1}.status.pending{background:#47371c;color:#f2c66f}.empty{text-align:center;color:var(--muted);padding:24px}
+footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:.78rem}.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:850px){.kpis{grid-template-columns:repeat(2,1fr)}.layout,.bottom{grid-template-columns:1fr}.heading{align-items:flex-start;flex-direction:column}}
+@media(max-width:480px){.wrap{width:calc(100% - 24px)}main{padding-top:24px}.top-inner{min-height:62px}.kpis{gap:9px}.card{padding:14px}.cat-row{grid-template-columns:82px 1fr 65px;gap:7px}.filters{width:100%}.filters label{flex:1}.filters select{width:100%;min-width:0}.chart{height:215px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap top-inner"><div class="brand">SALES<span>PULSE</span></div><span class="demo">DADOS SIMULADOS</span></div></header>
+<main class="wrap">
+  <div class="heading">
+    <div><div class="eyebrow">Inteligência de negócios</div><h1>Dashboard de Vendas</h1><p class="sub">Visão geral do desempenho comercial da empresa.</p></div>
+    <div class="filters">
+      <label>Período<select id="period"><option value="all">Ano completo</option><option value="6">Últimos 6 meses</option><option value="3">Últimos 3 meses</option></select></label>
+      <label>Categoria<select id="category"><option value="all">Todas as categorias</option><option value="Eletrônicos">Eletrônicos</option><option value="Casa">Casa</option><option value="Acessórios">Acessórios</option><option value="Escritório">Escritório</option></select></label>
+    </div>
+  </div>
+  <section class="kpis">
+    <article class="card"><span class="kpi-icon">↗</span><div class="kpi-label">Faturamento</div><div class="kpi-value" id="revenue">—</div><div class="kpi-foot">Receita bruta no período</div></article>
+    <article class="card"><span class="kpi-icon">▣</span><div class="kpi-label">Pedidos</div><div class="kpi-value" id="orders">—</div><div class="kpi-foot">Vendas registradas</div></article>
+    <article class="card"><span class="kpi-icon">◎</span><div class="kpi-label">Ticket médio</div><div class="kpi-value" id="ticket">—</div><div class="kpi-foot">Faturamento por pedido</div></article>
+    <article class="card"><span class="kpi-icon">◆</span><div class="kpi-label">Lucro estimado</div><div class="kpi-value" id="profit">—</div><div class="kpi-foot">Margem simulada de 28%</div></article>
+  </section>
+  <section class="layout">
+    <article class="card"><div class="card-head"><h2>Evolução do faturamento</h2><span class="hint">Por mês • R$</span></div><div class="chart" id="salesChart"></div></article>
+    <article class="card"><div class="card-head"><h2>Vendas por categoria</h2><span class="hint">Participação no total</span></div><div class="category-list" id="categoryChart"></div></article>
+  </section>
+  <section class="bottom">
+    <article class="card"><div class="card-head"><h2>Produtos em destaque</h2><span class="hint">Mais vendidos</span></div><div class="product-list" id="products"></div></article>
+    <article class="card"><div class="card-head"><h2>Últimas vendas</h2><span class="hint">Registros fictícios</span></div><div class="table-wrap"><table><thead><tr><th>Pedido</th><th>Produto</th><th>Data</th><th>Valor</th><th>Status</th></tr></thead><tbody id="salesTable"></tbody></table></div></article>
+  </section>
+</main>
+<footer><div class="wrap foot"><span>SalesPulse • Projeto demonstrativo de análise de dados</span><span>Desenvolvido por Wanderson Freitas</span></div></footer>
+<script>
+const months=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const products=[
+ {name:'Notebook Pro 14',cat:'Eletrônicos',price:4299,cost:.76},
+ {name:'Fone Bluetooth',cat:'Eletrônicos',price:349,cost:.68},
+ {name:'Monitor 27 polegadas',cat:'Eletrônicos',price:1299,cost:.75},
+ {name:'Cadeira ergonômica',cat:'Escritório',price:899,cost:.7},
+ {name:'Mesa compacta',cat:'Escritório',price:649,cost:.72},
+ {name:'Luminária de mesa',cat:'Casa',price:159,cost:.55},
+ {name:'Kit organizador',cat:'Casa',price:89,cost:.48},
+ {name:'Mochila urbana',cat:'Acessórios',price:229,cost:.58},
+ {name:'Mouse sem fio',cat:'Acessórios',price:119,cost:.52}
+];
+const monthly=[{m:0,v:38500},{m:1,v:42100},{m:2,v:39800},{m:3,v:46700},{m:4,v:51200},{m:5,v:48900},{m:6,v:55600},{m:7,v:53400},{m:8,v:60200},{m:9,v:58400},{m:10,v:67100},{m:11,v:72400}];
+const records=Array.from({length:96},(_,i)=>{
+ const p=products[(i*7+Math.floor(i/4))%products.length];
+ const month=(i*5+Math.floor(i/8))%12;
+ const day=(i*11)%28+1;
+ const qty=(i%4)+1;
+ const date=new Date(2026,month,day);
+ return {id:1001+i,p,month,date,qty,total:p.price*qty,status:i%7===0?'Pendente':'Concluído'};
+});
+const money=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const number=v=>v.toLocaleString('pt-BR');
+function filtered(){
+ const n=document.getElementById('period').value;
+ const start=n==='all'?0:12-Number(n);
+ const cat=document.getElementById('category').value;
+ return {start,cat,rows:records.filter(r=>r.month>=start&&(cat==='all'||r.p.cat===cat))};
+}
+function render(){
+ const {start,cat,rows}=filtered();
+ const monthsShown=monthly.slice(start);
+ const catRows=['Eletrônicos','Casa','Acessórios','Escritório'].map(name=>({name,total:rows.filter(r=>r.p.cat===name).reduce((s,r)=>s+r.total,0)}));
+ const revenue=rows.reduce((s,r)=>s+r.total,0);
+ const orders=rows.length;
+ document.getElementById('revenue').textContent=money(revenue);
+ document.getElementById('orders').textContent=number(orders);
+ document.getElementById('ticket').textContent=money(orders?revenue/orders:0);
+ document.getElementById('profit').textContent=money(revenue*.28);
+ renderSalesChart(monthsShown,cat);
+ const catTotal=catRows.reduce((s,c)=>s+c.total,0);
+ document.getElementById('categoryChart').innerHTML=catRows.map(c=>`<div class="cat-row"><span class="cat-name">${c.name}</span><div class="track"><div class="fill" style="width:${catTotal?c.total/catTotal*100:0}%"></div></div><span class="cat-value">${catTotal?(c.total/catTotal*100).toFixed(1).replace('.',','):'0,0'}%</span></div>`).join('');
+ const best=products.map(p=>({p,total:rows.filter(r=>r.p===p).reduce((s,r)=>s+r.qty,0)})).sort((a,b)=>b.total-a.total).slice(0,5);
+ document.getElementById('products').innerHTML=best.map((x,i)=>`<div class="product"><div><strong>${i+1}. ${x.p.name}</strong><small>${x.p.cat}</small></div><b>${x.total} un.</b></div>`).join('')||'<div class="empty">Sem vendas neste filtro.</div>';
+ const recent=[...rows].sort((a,b)=>b.date-a.date).slice(0,7);
+ document.getElementById('salesTable').innerHTML=recent.map(r=>`<tr><td>#${r.id}</td><td>${r.p.name}</td><td>${String(r.date.getDate()).padStart(2,'0')}/${String(r.date.getMonth()+1).padStart(2,'0')}/2026</td><td>${money(r.total)}</td><td><span class="status ${r.status==='Pendente'?'pending':''}">${r.status}</span></td></tr>`).join('')||'<tr><td colspan="5" class="empty">Nenhum registro encontrado.</td></tr>';
+}
+function renderSalesChart(data,category){
+ const vals=data.map((x,i)=>{
+   if(category==='all') return x.v;
+   const catFactor={'Eletrônicos':.43,'Casa':.17,'Acessórios':.22,'Escritório':.18}[category];
+   return x.v*catFactor*(.88+(i%3)*.06);
+ });
+ const max=Math.max(...vals,1)*1.15, W=620,H=245,L=48,R=12,T=12,B=34,plotW=W-L-R,plotH=H-T-B;
+ const points=vals.map((v,i)=>({x:L+(data.length===1?plotW/2:i*plotW/(data.length-1)),y:T+plotH-v/max*plotH}));
+ let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico de faturamento mensal">`;
+ for(let j=0;j<4;j++){const y=T+j*plotH/3;svg+=`<line class="gridline" x1="${L}" y1="${y}" x2="${W-R}" y2="${y}"/><text class="axis" x="${L-8}" y="${y+4}" text-anchor="end">${Math.round(max*(1-j/3)/1000)}k</text>`}
+ const path=points.map((p,i)=>(i?'L':'M')+p.x+' '+p.y).join(' ');
+ svg+=`<path class="line-path" d="${path}"/>`;
+ points.forEach((p,i)=>{svg+=`<circle class="dot" cx="${p.x}" cy="${p.y}" r="4"><title>${data[i].m}: ${money(vals[i])}</title></circle><text class="axis" x="${p.x}" y="${H-9}" text-anchor="middle">${data[i].m}</text>`});
+ svg+='</svg>';document.getElementById('salesChart').innerHTML=svg;
+}
+document.getElementById('period').addEventListener('change',render);
+document.getElementById('category').addEventListener('change',render);
+render();
+</script>
+</body>
+</html>
